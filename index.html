@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog Training</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white text-gray-800">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+    body {
+      font-family: 'Phetsarath OT', 'sans-serif';
+    }
+  </style>
+
+<!-- Card hover effect: scale and shadow transition -->
+<style>
+  .service-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 10px 24px 0 rgba(59,130,246,0.15), 0 1.5px 4px 0 rgba(0,0,0,0.08);
+  }
+
+  #location {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+  .map-container {
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+</style>
+
+    <!-- Navbar with Language Switcher -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <img src="img/logo-dog2.png" alt="Logo" class="w-8 h-8">
+                <span class="font-bold text-xl">Dog training</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="gallery.html" class="text-gray-700 hover:text-blue-500 transition">Gallery</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-500 transition">Services</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-500 transition">Contact</a>
+                <div class="flex items-center space-x-2">
+                    <button id="lang-en" class="px-2 py-1 rounded hover:bg-blue-100 focus:outline-none font-medium">EN</button>
+                    <span>|</span>
+                    <button id="lang-la" class="px-2 py-1 rounded hover:bg-blue-100 focus:outline-none font-medium">LA</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <script>
+        const translations = {
+            en: {
+                services: "Services",
+                contact: "Contact",
+                //welcome: "Inthaninh Dog Training Security",
+                //subtitle: "The center you can trust with dog experts with over 17 years of experience",
+                //explore: "Explore Services",
+                ourServices: "Our Services",
+                
+                grooming: "Grooming",
+                groomingSubtitle: "Grooming and Styling Details",
+                groomingDesc: "price ",
+                groomingDesc1: "We take the groomed dog. ",
+                groomingDesc2: "Price: 100,000 Kip for puppies and 200,000 Kip for adult dogs",
+
+                shower: "Shower",
+
+                swimming: "Swimming",
+
+                takecare: "Take Care",
+
+                training: "Training",
+
+                transportation: "Transportation",
+             
+       
+
+
+
+
+                testimonials: "Thank you for your trust in our service.",
+                testimonialText: "",
+                testimonialAuthor: "",
+                getInTouch: "Get in Touch",
+                name: "Your Name",
+                email: "Your Email",
+                help: "How can we help you?",
+                send: "Send Message",
+
+
+                  title1: "Inthaninh Dog Training Security",
+      desc1: "The center you can trust with dog experts with over 17 years of experience",
+       desc2: "Dog Training Security Center was established in 2008. The center has complete and accurate documents based on the laws of Laos PDR. The center is the first of its kind in Laos PDR",
+      btn1: "Explore Services"
+            },
+            la: {
+
+   title1: "ອິນທະນິນ ຝຶກສອນໝາ ຮັກສາຄວາມປອດໄພ",
+      desc1: "ສູນທີ່ທ່ານໄວ້ໃຈໄດ້ ມີປະສົບການກວ່າ 17 ປີ ໃນການຝຶກຫມາ",
+       desc2: "ສູນເຝິກແອບສັດຖືກສ້າງຕັ້ງຂຶ້ນໃນປີ 2008. ສູນມີເອກະສານຖືກຕ້ອງຄົບຖ້ວນອີງຕາມກົດໝາຍຂອງ ສປປ ລາວ. ແລະ ເປັນສູນເຝິກແອບສັດແຫ່ງແລກທຳອິດຂອງລາວ.",
+      btn1: "ບໍລິການທີ່ມີ",
+                services: "ບໍລິການ",
+                contact: "ຕິດຕໍ່",
+                //welcome: "Inthaninh Dog Training Security",
+                //subtitle: "ສູນເຝິກແອບສັດທີ່ທ່ານໄວ້ໃຈໄດ້ເພາະມີຜູ້ຊ່ຽວຊານດ້ານໝາທີ່ມີປະສົບການມາກວ່າ 17 ປີ",
+                //explore: "ການບໍລິການ",
+                ourServices: "ບໍລິການຂອງເຮົາ",
+
+
+
+
+                grooming: "ຕັດຂົນໝາ",
+                groomingSubtitle: "ລາຍລະອຽດ ຕັດຂົນ ແລະ ຕົກແຕ່ງ",
+                groominglist: "ຕັດຂົນ ແລະ ຕົກແຕ່ງຂົນໝາ ",
+                groomingDesc: "ລາຄາ",
+                groominglist1: ". ລາຄາ ເລີ່ມຕົ້ນ 20$",
+
+                  shower: "ອາບນ້ຳໝາ",
+                  showerlist: "ອາບນ້ຳໝາ",
+                  showerlist2:" ຈະໃຊ້ອາບດ້ວຍສະບູໝາ",
+                  showerlist3:"ຈະໃຊ້ຄີມນວດຕໍ່",
+                  showerlist4:"ສຸດທ້າຍເປົ່າຂົນໃຫ້ແຫ້ງ",
+
+                  showerlist1: "ລາຄາ ເລີ່ມຕົ້ນ 20$",
+                  // showerDesc2: "ຈະໃຊ້ອາບດ້ວຍສະບູໝາ",
+
+                  swimming: "ໝາລອຍນ້ຳ",
+                  swimminglist:" ພາໝາລອຍນ້ຳ",
+                   swimminglist1:"ລາຄາ ເລີ່ມຕົ້ນ 20$",
+
+                  takecare : "ຮັບຝາກໝາ",
+                  takecarelist:"ບໍລິການນີ້ສຳຫຼັບເຈົ້າຂອງບໍ່ຢູ່, ເຮົາຈະເບິ່ງແຍງຖ້າ",
+                  takecarelist2:"ຕອນຮັບຝາກແມ່ນຈະມີດັ່ງນີ້: ອາບນ້ຳທິດລະເທື່ອ, ເກືອເຂົ້າ 2 ຄາບຕໍ່",
+                  takecarelist1:"ລາຄາ 200 ໂດລາຕໍ່ເດືອນ",
+
+                  training: "ຝຶກໝາ",
+
+                  transportation: "ຂົນສົ່ງ",
+
+           
+
+
+
+
+                testimonials: "Thank you for your trust in our service. ",
+                testimonialText: "",
+                testimonialAuthor: "",
+                getInTouch: "ຕິດຕໍ່ພວກເຮົາ",
+                name: "ຊື່ຂອງທ່ານ",
+                email: "ອີເມວຂອງທ່ານ",
+                help: "ຂໍ້ຄວາມຂອງທ່ານ",
+                send: "ສົ່ງຂໍ້ຄວາມ",
+            }
+        };
+
+// Translations for hero section
+
+  // Set default language
+
+
+
+        function setLanguage(lang) {
+
+           const font = lang === 'la' ? "'Phetsarath OT'" : "'Arial'";
+
+            document.querySelector('nav a[href="#services"]').textContent = translations[lang].services;
+            document.querySelector('nav a[href="#contact"]').textContent = translations[lang].contact;
+            //document.querySelector('h1').textContent = translations[lang].welcome;
+            //document.querySelector('section.bg-blue-100 p').textContent = translations[lang].subtitle;
+            //document.querySelector('section.bg-blue-100 a').textContent = translations[lang].explore;
+            document.querySelector('section#services h2').textContent = translations[lang].ourServices;
+
+            const serviceTitles = document.querySelectorAll('section#services h3');
+           //  const serviceSubTitles = document.querySelectorAll('section#services h2');
+             document.querySelector('section#services h2').textContent = translations[lang].serviceSubTitles;
+            const serviceDescs = document.querySelectorAll('section#services p');
+            // Grooming Modal
+            document.querySelector('#groomingModal ul li').textContent = translations[lang].groominglist || "- We take the groomed dog.";
+            document.querySelector('#groomingModal ul ol').textContent = translations[lang].groominglist1 || "Start 20$ ";
+
+            // Shower Modal
+            document.querySelector('#showerModal ul li').textContent = translations[lang].showerlist || "We will take a dog shower.";
+            document.querySelector('#showerModal ul li:nth-child(2)').textContent = translations[lang].showerlist2 || "First, take a dog shampoo.";
+            document.querySelector('#showerModal ul li:nth-child(3)').textContent = translations[lang].showerlist3 || "After, take a dog conditioner.";
+            document.querySelector('#showerModal ul li:nth-child(4)').textContent = translations[lang].showerlist4 || "Last, take Blow Dog's fur.";
+            document.querySelector('#showerModal ul ol').textContent = translations[lang].showerlist1 || "Start 20$ ";
+
+            // Swimming Modal
+            document.querySelector('#swimmingModal ul li').textContent = translations[lang].swimminglist || "- We take the groomed dog.";
+            document.querySelector('#swimmingModal ul ol').textContent = translations[lang].swimminglist1 || "Start 20$ ";
+
+            // take care 
+
+           document.querySelector('#takecareModal ul li').textContent = translations[lang].takecarelist || "The service is taking care of your dog while the owner is in another county.  ";
+           document.querySelector('#takecareModal  ul li:nth-child(2)').textContent = translations[lang].takecarelist2 || "Include showering once a week, feeding twice a day, and playing on the ground. ";
+          document.querySelector('#takecareModal ul ol').textContent = translations[lang].takecarelist1 || "It costs $200 per month.";
+
+          // trainingModal
+          document.querySelector('#trainingModal ul li').textContent = lang === 'la'
+            ? "ເຝິກຕາມຈຸດປະສົງຂອງເຈົ້າຂອງໝາຍາກໃຫ້ເຝິກ"
+            : "We will train your dog for the purpose of ownership";
+          document.querySelector('#trainingModal ul ol').textContent = lang === 'la'
+            ? "ລາຄາ 400 ໂດລາຕໍ່ເດືອນ"
+            : "It costs $400 per month.";
+
+// transportationModal
+document.querySelector('#transportationModal ul li').textContent = lang === 'la'
+  ? "ພວກເຮົາສາມາດໄປຮັບ ແລະ ສົ່ງໝາໃຫ້ເມື່ອເຈົ້າຂອງບໍ່ສະດວກ"
+  : "We can pick up and drop off your dog when the owner is unavailable.";
+document.querySelector('#transportationModal ul ol').textContent = lang === 'la' 
+? "ລາຄາ ເລີ່ມຕົ້ນ 20$"
+: "Start 20$";
+         
+// Contact and Location
+document.getElementById('location-title').textContent = lang === 'la' ? "ຕິດຕໍ່ພວກເຮົາ" : "Contact Us";
+document.getElementById('location-address-label').textContent = lang === 'la' ? "ທີ່ຢູ່" : "Address";
+document.getElementById('location-address-text').textContent = lang === 'la' ? "ບ້ານໜອງໜ້ຽວ ຮ່ອມ 07, ສີໂຄດຕະບອງ, ວຽງຈັນ" : "Ban Nongniew Hom 07, Sikhottabong, Vientiane";
+document.getElementById('location-phone-label').textContent = lang === 'la' ? "ໂທລະສັບ" : "Phone";
+document.getElementById('location-email-label').textContent = "Email";
+document.getElementById('location-follow-label').textContent = lang === 'la' ? "ຕິດຕາມພວກເຮົາ:" : "Follow us:";
+
+            serviceTitles[0].textContent = translations[lang].grooming;
+            // serviceSubTitles[0].textContent = translations[lang].groomingSubtitle;
+            // document.querySelector('text-2xl font-bold mb-4 h2').textContent = translations[lang].serviceSubTitles;
+    
+
+            serviceTitles[1].textContent = translations[lang].shower;
+                      
+            // serviceList1[1].textContent = translations[lang].showerDesc1;
+
+            serviceTitles[2].textContent = translations[lang].swimming;
+            
+            serviceTitles[3].textContent = translations[lang].takecare;
+
+            serviceTitles[4].textContent = translations[lang].training;
+
+             serviceTitles[5].textContent = translations[lang].transportation;
+     
+ 
+      
+    // contact section
+
+            document.querySelector('section#contact h2').textContent = translations[lang].getInTouch;
+
+            document.querySelector('section.bg-gray-50 h2').textContent = translations[lang].testimonials;
+            document.querySelector('section.bg-gray-50 p.text-lg').textContent = translations[lang].testimonialText;
+            document.querySelector('section.bg-gray-50 p.font-semibold').textContent = translations[lang].testimonialAuthor;
+            //document.querySelector('section.bg-blue-50 h2').textContent = translations[lang].getInTouch;
+            document.querySelector('form input[type="text"]').placeholder = translations[lang].name;
+            document.querySelector('form input[type="email"]').placeholder = translations[lang].email;
+            document.querySelector('form textarea').placeholder = translations[lang].help;
+            document.querySelector('form button').textContent = translations[lang].send;
+
+
+          
+
+            document.body.style.fontFamily = font;
+            document.documentElement.lang = lang; 
+
+             document.getElementById('hero-title').innerText = translations[lang].title1;
+    document.getElementById('hero-desc').innerText = translations[lang].desc1;
+    document.getElementById('hero-desc2').innerText = translations[lang].desc2;
+    document.getElementById('hero-btn').innerText = translations[lang].btn1;
+
+        }
+
+        // Ensure DOM is loaded before attaching event listeners and setting default language
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+            document.getElementById('lang-la').addEventListener('click', () => setLanguage('la'));
+            setLanguage('en'); // Set default language on page load
+        });
+
+  //document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+  //document.getElementById('lang-la').addEventListener('click', () => setLanguage('la'));
+</script>
+
+
+  <!-- Hero Section -->
+<!-- Hero Section -->
+ <section class="py-16 px-6 text-center flex justify-between items-center space-x-6" 
+           style="background-image: url('img/bg-6.jpg'); background-size: cover; background-position: center;">
+<div class="hero-item">
+      <img src="img/logo-dog.png" alt="dog trainer" width="600">
+    </div>
+  <div class="container mx-auto relative z-10 hero-content">
+    <h1 id="hero-title" class="text-4xl font-bold text-black mb-4">Inthaninh Dog Training Security</h1>
+    <p id="hero-desc" class="text-lg text-black mb-6">The center you can trust with dog experts with over 17 years of experience</p>
+    <p id="hero-desc2" class="text-lg text-black mb-6">
+      Dog Training Security Center was established in 2008. The center has complete and accurate documents based on the laws of Laos PDR. The center is the first of its kind in Laos PDR.
+    </p>
+    <br>
+    <a id="hero-btn" href="#services" class="bg-blue-500 text-white px-6 py-2 rounded-full hover:bg-blue-600 transition">Explore Services</a>
+  </div>
+  <div class="hero-item">
+      <img src="img/logo-dog2.png" alt="dog warning">
+    </div>
+</section>
+
+ <!--    <div class="hero-box">
+      <span class="text-xl font-semibold text-gray-900"></span>
+        <h1 class="text-4xl font-bold mb-4">Inthaninh Dog Training Security</h1>
+    <p class="text-lg mb-6">The center you can trust with dog experts with over 17 years of experience</p>
+    <a href="#services" class="bg-blue-500 text-white px-6 py-2 rounded-full hover:bg-blue-600 transition">Explore Services</a>
+    </div> -->
+  
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">Our Services</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+
+      <!-- ເລີ່ມຕົ້ນ ກາດຂໍ້ມູນ  -->
+
+      <div class="bg-white shadow-lg rounded-lg p-6 text-center service-card">
+        <img src="img/logo-dog2.png" alt="Grooming" class="w-16 mx-auto mb-4">
+        <h3 class="text-xl font-semibold mb-2">Dog Grooming</h3>
+      
+
+        <!-- Button trigger modal -->
+        <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" data-toggle="modal" data-target="#groomingModal">
+          More Details
+        </button>
+       
+      </div>
+      <!-- Grooming Modal -->
+  
+      <div id="groomingModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+          <button class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl font-bold focus:outline-none" onclick="document.getElementById('groomingModal').classList.add('hidden')">&times;</button>
+          <h2 class="text-2xl font-bold mb-4">Dog Grooming Details</h2>
+          <img src="img/Grooming.jpg" alt="Dog Grooming" class="w-40 mx-auto mb-4">
+          <ul class="mb-4 text-left list-disc list-inside">
+            <li>-	We take the groomed dog. </li>
+          </ul>
+          <p class="mb-2">Pricing:</p>
+          <ul class="mb-4 text-left list-disc list-inside">
+            <ol>20$ for puppies  and 20$ for adult dogs </ol>
+          </ul>
+          <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" onclick="document.getElementById('groomingModal').classList.add('hidden')">Close</button>
+        </div>
+      </div>
+  
+        <!-- end Modal -->
+
+      <div class="bg-white shadow-lg rounded-lg p-6 text-center service-card">
+        <img src="img/logo-dog2.png" alt="Grooming" class="w-16 mx-auto mb-4">
+        <h3 class="text-xl font-semibold mb-2">Dog Shower </h3>
+      
+
+        <!-- Button trigger modal -->
+        <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" data-toggle="modal" data-target="#showerModal">
+          More Details
+        </button>
+      </div>
+      <!-- showerModal Modal -->
+  
+      <div id="showerModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+          <button class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl font-bold focus:outline-none" onclick="document.getElementById('showerModal').classList.add('hidden')">&times;</button>
+          <h2 class="text-2xl font-bold mb-4">Dog Shower  Details</h2>
+          <img src="img/Shower.jpg" alt="Dog Grooming" class="w-20 mx-auto mb-4" width="300px" height="200px">
+          <ul class="mb-4 text-left list-disc list-inside">
+            <li>We will take a dog shower. </li>
+            <li>First, take a dog shampoo. </li>
+            <li>After, take a dog conditioner.  </li>
+            <li>Last, take Blow Dog's fur. </li>
+          </ul>
+          <p class="mb-2">Pricing:</p>
+          <ul class="mb-4 text-left list-disc list-inside">
+            <ol>100,000 Kip for puppies  and 200,000 Kip for adult dogs </ol>
+          </ul>
+          <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" onclick="document.getElementById('showerModal').classList.add('hidden')">Close</button>
+        </div>
+      </div>
+  
+        <!-- end Modal -->
+               <div class="bg-white shadow-lg rounded-lg p-6 text-center service-card">
+        <img src="img/logo-dog2.png" alt="Grooming" class="w-16 mx-auto mb-4">
+        <h3 class="text-xl font-semibold mb-2">Dog Swimming </h3>
+      
+
+        <!-- Button trigger modal -->
+        <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" data-toggle="modal" data-target="#swimmingModal">
+          More Details
+        </button>
+      </div>
+      <!-- swimming Modal -->
+  
+      <div id="swimmingModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+          <button class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl font-bold focus:outline-none" onclick="document.getElementById('swimmingModal').classList.add('hidden')">&times;</button>
+          <h2 class="text-2xl font-bold mb-4">Dog swimming Details</h2>
+          <img src="img/Swimming.jpg" alt="Dog Grooming" class="w-60 mx-auto mb-4">
+          <ul class="mb-4 text-left list-disc list-inside">
+            <li>-	Taking the dog swimming.  </li>
+          </ul>
+          <p class="mb-2">Pricing:</p>
+          <ul class="mb-4 text-left list-disc list-inside">
+            <ol>-	It costs 100.000 Kip per 1 hour.  </ol>
+          </ul>
+          <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" onclick="document.getElementById('swimmingModal').classList.add('hidden')">Close</button>
+        </div>
+      </div>
+  
+        <!-- end Modal -->
+               <div class="bg-white shadow-lg rounded-lg p-6 text-center service-card">
+        <img src="img/logo-dog2.png" alt="Grooming" class="w-16 mx-auto mb-4">
+        <h3 class="text-xl font-semibold mb-2">Dog takecare</h3>
+      
+
+        <!-- Button trigger modal -->
+        <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" data-toggle="modal" data-target="#takecareModal">
+          More Details
+        </button>
+      </div>
+      <!-- takecare Modal -->
+  
+      <div id="takecareModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+          <button class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl font-bold focus:outline-none" onclick="document.getElementById('takecareModal').classList.add('hidden')">&times;</button>
+          <h2 class="text-2xl font-bold mb-4">Dog takecare Details</h2>
+          <img src="img/taking-care.jpg" alt="Dog Grooming" class="w-40 mx-auto mb-4">
+          <ul class="mb-4 text-left list-disc list-inside">
+            <li>The service is taking care of your dog while the owner is in another county. </li>
+            <li>Include showering once a week, feeding twice a day, and playing on the ground. </li>
+          </ul>
+          <p class="mb-2">Pricing:</p>
+          <ul class="mb-4 text-left list-disc list-inside">
+            <ol>100,000 Kip for puppies  and 200,000 Kip for adult dogs </ol>
+          </ul>
+          <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" onclick="document.getElementById('takecareModal').classList.add('hidden')">Close</button>
+        </div>
+      </div>
+  
+        <!-- end Modal -->
+               <div class="bg-white shadow-lg rounded-lg p-6 text-center service-card">
+        <img src="img/logo-dog2.png" alt="Grooming" class="w-16 mx-auto mb-4">
+        <h3 class="text-xl font-semibold mb-2">Dog training </h3>
+      
+
+        <!-- Button trigger modal -->
+        <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" data-toggle="modal" data-target="#trainingModal">
+          More Details
+        </button>
+      </div>
+      <!-- training Modal -->
+  
+      <div id="trainingModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+          <button class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl font-bold focus:outline-none" onclick="document.getElementById('trainingModal').classList.add('hidden')">&times;</button>
+          <h2 class="text-2xl font-bold mb-4">Dog training Details</h2>
+          <img src="img/training.jpg" alt="Dog Grooming" class="w-40 mx-auto mb-4">
+          <ul class="mb-4 text-left list-disc list-inside">
+            <li>We will train your dog for the purpose of ownership</li>
+          </ul>
+          <p class="mb-2">Pricing:</p>
+          <ul class="mb-4 text-left list-disc list-inside">
+            <ol>It costs $400 per month.  </ol>
+          </ul>
+          <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" onclick="document.getElementById('trainingModal').classList.add('hidden')">Close</button>
+        </div>
+      </div>
+  
+        <!-- end Modal -->
+               <div class="bg-white shadow-lg rounded-lg p-6 text-center service-card">
+        <img src="img/logo-dog2.png" alt="Grooming" class="w-16 mx-auto mb-4">
+        <h3 class="text-xl font-semibold mb-2">Dog transportation </h3>
+      
+
+        <!-- Button trigger modal -->
+        <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" data-toggle="modal" data-target="#transportationModal">
+          More Details
+        </button>
+      </div>
+      <!-- transportation Modal -->
+  
+      <div id="transportationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+          <button class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl font-bold focus:outline-none" onclick="document.getElementById('transportationModal').classList.add('hidden')">&times;</button>
+          <h2 class="text-2xl font-bold mb-4">Dog transportation  Details</h2>
+          <img src="img/transportation service.jpg" alt="Dog Grooming" class="w-40 mx-auto mb-4">
+          <ul class="mb-4 text-left list-disc list-inside">
+            <li>We can pick up and drop off your dog when the owner is unavailable.  </li>
+          </ul>
+          <p class="mb-2">Pricing:</p>
+          <ul class="mb-4 text-left list-disc list-inside">
+            <ol>100,000 Kip for puppies  and 200,000 Kip for adult dogs </ol>
+          </ul>
+          <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition" onclick="document.getElementById('transportationModal').classList.add('hidden')">Close</button>
+        </div>
+      </div>
+  
+        <!-- end Modal -->
+              
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-gray-50 py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">Thank you for your trust in our service. </h2>
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-lg italic">""</p>
+      <p class="mt-4 font-semibold"></p>
+    </div>
+  </section>
+
+
+
+  <!-- form Contact -->
+<!-- form Contact -->
+<section id="contact" 
+  class="py-16 px-6" 
+  style="background-color: #8F28BF;">
+  
+  <div class="max-w-2xl mx-auto text-center mb-8">
+    <h2 class="text-3xl font-bold">Contact Us</h2>
+    <p class="mt-2 text-white">We’d love to hear from you! Fill out the form below and we’ll get back to you soon.</p>
+  </div>
+
+  <form class="max-w-xl mx-auto grid gap-4 bg-white shadow-lg rounded-2xl p-8" action="https://script.google.com/macros/s/AKfycbxAP-dBASnKZMSLBPovlYDkC8_lTICJtUlFK00FkGuhOnRdouLbSLOcBoEeBx2wC61jng/exec" method="post" target="_blank">
+    <input type="text" id="Name" name="Name" placeholder="Your Name" class="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none" required>
+    <input type="email" id="Email" name="Email" placeholder="Your Email" class="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none" required>
+    <textarea id="Message" name="Message" placeholder="How can we help you?" rows="4" class="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+    <button type="submit" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition">
+      Send Message
+    </button>
+  </form>
+</section>
+
+
+
+<!-- contact and location -->
+<section id="location" style="background-color: #fefce8;">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-bold text-left mb-8 flex items-center gap-2" style="color: #0f4c2e;">
+      <span aria-hidden="true">📍</span>
+      <span id="location-title">Contact Us</span>
+    </h2>
+
+    <div class="location-details-map" style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: stretch;">
+      <div class="location-details bg-white rounded-2xl shadow-sm border border-gray-200 p-6 text-left space-y-6" style="flex: 1 1 320px; min-width: 280px;">
+        <!-- Address -->
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: #0f4c2e; color: #fff;">
+            <span aria-hidden="true">📍</span>
+          </div>
+          <div>
+            <p id="location-address-label" class="font-bold text-base mb-1" style="color: #0f4c2e;">Address</p>
+            <p id="location-address-text" class="text-gray-700 text-sm leading-relaxed">
+              Ban Nongniew Hom 07, Sikhottabong, Vientiane
+            </p>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: #d6a87c; color: #1f2937;">
+            <span aria-hidden="true">☎️</span>
+          </div>
+          <div>
+            <p id="location-phone-label" class="font-bold text-base mb-2" style="color: #0f4c2e;">Phone</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="tel:+8562094022281" class="px-4 py-2 rounded-full text-sm font-semibold text-white transition hover:opacity-90" style="background-color: #0f4c2e;">
+                +856 20 9402 2281
+              </a>
+              <a href="tel:+8562077708851" class="px-4 py-2 rounded-full text-sm font-semibold text-gray-800 bg-white border border-gray-300 transition hover:bg-gray-50">
+                +856 20 77708851
+              </a>
+              <a href="https://wa.me/8562094022281" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-sm font-semibold text-white transition hover:opacity-90" style="background-color: #25D366;">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 bg-white border border-gray-300 text-gray-700">
+            <span aria-hidden="true">✉️</span>
+          </div>
+          <div>
+            <p id="location-email-label" class="font-bold text-base mb-1" style="color: #0f4c2e;">Email</p>
+            <a href="mailto:inthanin_school@yahoo.com" class="underline text-sm font-medium hover:opacity-80" style="color: #15803d;">
+              inthanin_school@yahoo.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Follow us -->
+        <div class="pt-2 border-t border-gray-100">
+          <p id="location-follow-label" class="font-bold text-sm mb-2" style="color: #0f4c2e;">Follow us:</p>
+          <a href="https://www.facebook.com/profile.php?id=100095121986897" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-1.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.406.595 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.406 24 22.674V1.326C24 .592 23.406 0 22.675 0"/>
+            </svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+
+      <div class="map-container" style="flex: 2 1 400px; min-width: 300px;">
+        <!-- Map iframe remains below -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3794.353070170414!2d102.53997857517936!3d18.00881088298823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDAwJzMxLjciTiAxMDLCsDMyJzMzLjIiRQ!5e0!3m2!1sen!2sla!4v1751251230107!5m2!1sen!2sla" width="800" height="450" style="border:0; width: 100%;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 text-center py-6">
+ 
+
+    <p>&copy; 2025 Dog training. All rights reserved.</p>
+  </footer>
+
+    <script>
+        // Modal open/close logic
+        document.querySelectorAll('[data-toggle="modal"]').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = btn.getAttribute('data-target');
+            document.querySelector(target).classList.remove('hidden');
+          });
+        });
+      </script>
+</body>
+</html>
